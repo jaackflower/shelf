@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beginner chess cheatsheet</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="A beginner chess checklist in a 1-bit black and white pixel style like an early computer game. Tap the window to step through checks, captures and attacks before each move, with a few short tips below.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+body{margin:0;background:#fff repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/4px 4px;color:#000;font:21px/1.2 VT323,monospace}
+main{max-width:420px;margin:auto;padding:14px}
+.win{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;margin-bottom:18px}
+.bar{border-bottom:3px solid #000;padding:4px;background:repeating-linear-gradient(#000 0 2px,#fff 2px 4px);text-align:center}
+.bar span{background:#fff;padding:0 10px}
+#card{display:block;width:100%;min-height:46vh;border:0;background:#fff;color:#000;font:inherit;padding:16px;cursor:pointer}
+#card:focus-visible{outline:3px dashed #000;outline-offset:-8px}
+#card span,#card small{display:block;font-size:inherit}
+svg{width:96px;height:112px;shape-rendering:crispEdges}
+#q{font-size:2.3rem!important;line-height:1;margin:10px 0}
+#hint{font-size:1.6rem!important}
+#step{margin-top:14px}
+.body{padding:8px 14px}
+p{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<div class="win">
+<div class="bar"><span>CHESS HELPER</span></div>
+<button id="card" aria-live="polite">
+<svg id="piece" viewBox="0 0 12 14" aria-hidden="true"><path id="px"/></svg>
+<span id="q">CHECKS?</span>
+<span id="hint">Can they check you? Can you check them?</span>
+<small id="step">[1/3] TAP FOR CAPTURES</small>
+</button>
+</div>
+<div class="win">
+<div class="bar"><span>NOTES</span></div>
+<div class="body">
+<p><b>Start:</b> Grab the middle, get your pieces out and castle. Watch f2 if you're White, f7 if you're Black.</p>
+<p><b>Middle:</b> Put your rooks where there are no pawns in the way. If you're winning, trade.</p>
+<p><b>End:</b> Bring your king out and push your pawns. Don't stalemate them by accident.</p>
+<p>Pawn 1, knight 3, bishop 3, rook 5, queen 9.</p>
+</div>
+</div>
+</main>
+<script>
+const base=['..########..','.##########.','############'];
+const art={
+rook:['##.##..##.##','##.##..##.##','############','.##########.','..########..','..########..','..########..','..########..','..########..','.##########.','.##########.',...base],
+knight:['....#.#.....','....####....','...######...','..##.#####..','.#########..','###########.','####..#####.','.##..######.','....######..','...######...','..########..',...base],
+bishop:['.....##.....','....####....','.....##.....','....##.#....','...##.###...','..##.#####..','..########..','..########..','...######...','....####....','...######...',...base],
+king:['.....##.....','...######...','.....##.....','..###..###..','.####..####.','############','############','.##########.','..########..','...######...','..########..',...base]};
+const steps=[['king','CHECKS?','Can they check you? Can you check them?','[1/3] TAP FOR CAPTURES'],
+['rook','CAPTURES?','Anything free, theirs or yours?','[2/3] TAP FOR ATTACKS'],
+['knight','ATTACKS?','What are they aiming at? What can you?','[3/3] TAP TO MOVE'],
+['bishop','MOVE!','Is that square safe?','TAP AFTER THEY REPLY']];
+let i=0;const $=id=>document.getElementById(id);
+function draw(){const s=steps[i];$('px').setAttribute('d',art[s[0]].map((r,y)=>[...r].map((c,x)=>c==='#'?`M${x} ${y}h1v1h-1z`:'').join('')).join(''));['q','hint','step'].forEach((id,n)=>$(id).textContent=s[n+1])}
+$('card').onclick=()=>{i=(i+1)%4;draw()};draw();
+</script>
+</body>
+</html>

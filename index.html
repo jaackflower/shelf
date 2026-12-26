@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Apps</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+  // Dark by default; remembers the choice
+  try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+</script>
+<style>
+  @font-face { font-family: "Fraktur"; src: url("fonts/PirataOne.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  :root { color-scheme: dark; --ink: #dcdad0; --paper: #1b1a18; --mute: #94928a; --hover-mute: #4c4a44; --hover-fill: #000;
+    --glow: rgba(255,255,255,.18); --rule-hi: rgba(0,0,0,.5); --vignette: rgba(0,0,0,.45);
+    --f1: #e8e8e4; --f2: #111; --f3: rgba(150,150,145,.35); }
+  :root[data-theme="light"] { color-scheme: light; --ink: #1a1a1a; --paper: #e8e8e4; --mute: #55554f; --hover-mute: #b9b9b2; --hover-fill: #000;
+    --glow: rgba(0,0,0,.3); --rule-hi: rgba(255,255,255,.35); --vignette: rgba(60,56,46,.2);
+    --f1: #111; --f2: #e8e8e4; --f3: rgba(120,120,116,.35); }
+  * { box-sizing: border-box; }
+  :root { --speck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .12  0 0 0 9 -7.2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23s)'/%3E%3C/svg%3E"); --speck-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9  0 0 0 0 .9  0 0 0 0 .88  0 0 0 9 -7.2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23s)'/%3E%3C/svg%3E"); }
+  header, .list { filter: url(#rough); }
+  .row:hover, .row:focus-visible { background-image: var(--speck); }
+  :root[data-theme="light"] { --speck: var(--speck-light); }
+  .row:active { background-image: none; }
+  .list li:first-child { border-top: 1px solid var(--ink); }
+  .list li { border-bottom-style: solid; box-shadow: 0 1px 0 var(--rule-hi); }
+
+  body { max-width: 40em; margin: 0 auto; padding: 40px 20px 56px; color: var(--ink);
+    font: 18px/1.5 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; text-shadow: 0 0 1px var(--glow); }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 10px; border-bottom: 3px double var(--ink); }
+  h1 { margin: 0; font: 400 clamp(2.8em, 10.5vw, 4.2em)/1 "Fraktur", "Old English Text MT", serif; letter-spacing: 0; }
+  h1 em { font-style: normal; }
+  .meta { font-size: .72em; letter-spacing: .14em; text-transform: uppercase; text-align: right; line-height: 1.5; color: var(--mute); padding-bottom: 4px; }
+
+  .toggle { display: block; margin: 8px 0 0 auto; font: inherit; font-size: 1em; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 1px solid currentColor; padding: 1px 8px 0; cursor: pointer; }
+  .toggle:hover, .toggle:focus-visible { background: var(--ink); color: var(--paper); outline: none; text-shadow: none; }
+  .list { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  .list li { counter-increment: n; border-bottom: 1px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 2.6em 1fr auto; gap: 0 12px; align-items: baseline; padding: 18px 10px 18px 6px; color: inherit; text-decoration: none; position: relative; }
+  .row::before { content: counter(n, decimal-leading-zero); font-size: .8em; font-variant-numeric: tabular-nums; letter-spacing: .08em; color: var(--mute); }
+  .title { font: 400 1.65em/1.15 "Fraktur", "Old English Text MT", serif; }
+  .desc { grid-column: 2; font-style: italic; color: var(--mute); margin-top: 2px; }
+  .tag { grid-column: 3; grid-row: 1; font-size: .68em; letter-spacing: .14em; text-transform: uppercase; border: 1px solid currentColor; padding: 1px 7px 0; white-space: nowrap; }
+  .go { grid-column: 3; grid-row: 2; justify-self: end; font-size: 1.3em; line-height: 1; transition: transform .12s steps(3); }
+
+  .row:hover, .row:focus-visible { background: var(--ink); color: var(--paper); outline: none; text-shadow: none; }
+  .row:hover::before, .row:hover .desc, .row:focus-visible::before, .row:focus-visible .desc { color: var(--hover-mute); }
+  .row:hover .go, .row:focus-visible .go { transform: translateX(6px); }
+  .row:active { background: var(--hover-fill); }
+
+
+  /* paper: drawn OVER everything so text sits in the sheet */
+  html { min-height: 100%; background-color: var(--paper);
+    background-image: radial-gradient(ellipse at 50% 40%, transparent 50%, var(--vignette) 100%); background-attachment: fixed; }
+  html::before, body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; }
+  html::before { z-index: 5; mix-blend-mode: multiply; opacity: .08; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  body::before { z-index: 6; mix-blend-mode: multiply; opacity: .6; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='3' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23fff' surfaceScale='.7'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.2'/%3E%3CfeFuncG type='linear' slope='1.2'/%3E%3CfeFuncB type='linear' slope='1.2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E"); }
+  body::after  { z-index: 7; opacity: .25; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .91  0 0 0 0 .91  0 0 0 0 .89  0 0 0 12 -7.4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23s)'/%3E%3C/svg%3E"); }
+  /* dark paper: invert the light-paper layers so they only lift the surface slightly */
+  html:not([data-theme="light"])::before, html:not([data-theme="light"]) body::before { filter: invert(1); mix-blend-mode: screen; }
+  html:not([data-theme="light"]) body::before { opacity: .5; }
+  html:not([data-theme="light"]) body::after { filter: invert(1); opacity: .18; }
+  .refresh::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 10; animation: refresh .45s steps(1) forwards; }
+  @keyframes refresh { 0% { background: var(--f1); } 35% { background: var(--f2); } 60% { background: var(--f3); } 100% { background: transparent; } }
+  @media (prefers-reduced-motion: reduce) { .refresh::after { display: none; } .go { transition: none; } }
+  @media (max-width: 480px) { .blurb { display: none; } h1 { white-space: nowrap; } .toggle { margin-top: 0; } }
+  @media (max-width: 420px) { .row { grid-template-columns: 2em 1fr; } .tag, .go { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-3%" y="-8%" width="106%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".75" result="b"/><feComponentTransfer in="b" result="core"><feFuncA type="linear" slope="2.25" intercept="-.26"/></feComponentTransfer><feGaussianBlur in="d" stdDeviation="2.1" result="h"/><feComponentTransfer in="h" result="halo"><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode in="halo"/><feMergeNode in="core"/></feMerge></filter></svg>
+<header>
+  <h1>My <em>Apps</em></h1>
+  <div class="meta"><span class="blurb">A small shelf<br>of single-file tools</span><button class="toggle" id="theme" type="button" aria-label="Switch between dark and light paper"></button></div>
+</header>
+
+<ol class="list">
+  <!-- To add an app, copy one of these <li> items and change it -->
+  <li><a class="row" href="apps/overseers-slate.html">
+    <span class="title" style="grid-column:2">The Overseer's Slate</span><span class="tag">Reference</span>
+    <span class="desc">A Dwarf Fortress cheat sheet.</span><span class="go" aria-hidden="true">→</span>
+  </a></li>
+  <li><a class="row" href="apps/chess-helper.html">
+    <span class="title" style="grid-column:2">Chess Helper</span><span class="tag">Checklist</span>
+    <span class="desc">A move checklist for beginners.</span><span class="go" aria-hidden="true">→</span>
+  </a></li>
+</ol>
+
+<script>
+  const rows = document.querySelectorAll(".row");
+
+  // Dark / light toggle
+  const btn = document.getElementById("theme");
+  const root = document.documentElement;
+  const isLight = () => root.dataset.theme === "light";
+  const label = () => { btn.textContent = isLight() ? "Dark paper" : "Light paper"; };
+  label();
+  btn.addEventListener("click", () => {
+    if (isLight()) delete root.dataset.theme; else root.dataset.theme = "light";
+    try { localStorage.setItem("theme", isLight() ? "light" : "dark"); } catch (e) {}
+    label();
+  });
+
+  // One quick e-ink style refresh when an entry is pressed
+  const page = document.documentElement;
+  function refresh() {
+    page.classList.remove("refresh");
+    void page.offsetWidth;
+    page.classList.add("refresh");
+  }
+  for (const row of rows) {
+    row.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      refresh();
+      setTimeout(() => location.href = row.href, 160);
+    });
+  }
+</script>
+</body>
+</html>
